@@ -4,4 +4,3 @@ langchain
 langchain-huggingface
 huggingface-hub
 sendgrid
-//1C5H7S136SWXEV5PS8SDHFTY
