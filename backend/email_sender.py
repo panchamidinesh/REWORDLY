@@ -4,15 +4,15 @@ from sendgrid.helpers.mail import Mail
 
 SENDGRID_API_KEY = os.environ.get("api-key")
 FROM_EMAIL = "panchamidinesh17work@gmail.com"  # replace with your SendGrid verified email
-TEST_RECIPIENT = "panchamid.btech23@rvu.edu.in"  # replace with where you want to receive test emails
+#TEST_RECIPIENT = "panchamid.btech23@rvu.edu.in"  # replace with where you want to receive test emails
 
-def send_email(rewritten_email, recipient_type):
+def send_email(rewritten_email, to_email):
     try:
         subject = f"Professional Email — via Draftly"
 
         message = Mail(
             from_email=FROM_EMAIL,
-            to_emails=TEST_RECIPIENT,
+            to_emails=to_email,
             subject=subject,
             plain_text_content=rewritten_email
         )

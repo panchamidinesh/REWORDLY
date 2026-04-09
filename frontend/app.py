@@ -722,14 +722,38 @@ if rewrite_button:
             st.session_state.rewritten_email = rewritten
 
 # --- Send Email Section ---
+# if st.session_state.rewritten_email:
+#     st.markdown("---")
+#     send_button = st.button("📤 Send Rewritten Email", key="send_email_btn")
+#     if send_button:
+#         from backend.email_sender import send_email
+#         with st.spinner("Sending email..."):
+#             result = send_email(st.session_state.rewritten_email, recipient)
+#         if result == "success":
+#             st.success("✅ Email sent successfully!")
+#         else:
+#             st.error(f"❌ Failed to send: {result.replace('error::', '')}")
+
+# --- Send Email Section ---
 if st.session_state.rewritten_email:
     st.markdown("---")
-    send_button = st.button("📤 Send Rewritten Email", key="send_email_btn")
+    st.markdown('<p class="card-title">📤 Send Rewritten Email</p>', unsafe_allow_html=True)
+    recipient_email = st.text_input(
+        "Recipient Email Address",
+        placeholder="Enter recipient's email here...",
+        key="recipient_email_input"
+    )
+    send_button = st.button("📤 Send Email", key="send_email_btn")
     if send_button:
-        from backend.email_sender import send_email
-        with st.spinner("Sending email..."):
-            result = send_email(st.session_state.rewritten_email, recipient)
-        if result == "success":
-            st.success("✅ Email sent successfully!")
+        if recipient_email.strip() == "":
+            st.warning("⚠️ Please enter a recipient email address.")
+        elif "@" not in recipient_email or "." not in recipient_email:
+            st.warning("⚠️ Please enter a valid email address.")
         else:
-            st.error(f"❌ Failed to send: {result.replace('error::', '')}")
+            from backend.email_sender import send_email
+            with st.spinner("Sending email..."):
+                result = send_email(st.session_state.rewritten_email, recipient_email)
+            if result == "success":
+                st.success(f"✅ Email sent successfully to {recipient_email}!")
+            else:
+                st.error(f"❌ Failed to send: {result.replace('error::', '')}")
