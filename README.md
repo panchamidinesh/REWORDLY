@@ -1,6 +1,6 @@
-# Draftly — AI Professional Email Rewriter
+# REWORDLY— AI Professional Email Rewriter
 
-Draftly rewrites casual or unprofessional emails into polished, 
+REWORDLY rewrites casual or unprofessional emails into polished, 
 context-aware professional communication using LLaMA/Mistral via HuggingFace.
 
 ## Features
